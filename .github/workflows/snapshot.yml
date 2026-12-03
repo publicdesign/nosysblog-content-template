@@ -3,10 +3,21 @@ name: Snapshot entries
 on:
   issues:
     types: [opened, edited, labeled, unlabeled, closed, reopened, deleted]
+  schedule:
+    # 05:17 JST daily. entries.json's status (scheduled/expired) is computed
+    # from wall-clock time but only an `issues` event re-runs this workflow —
+    # this cheap daily run is what notices a scheduled post coming due or a
+    # post's 掲載終了日 passing, with no editor action required.
+    - cron: "17 20 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
   issues: read
+
+concurrency:
+  group: nosysblog-snapshot-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   snapshot:
@@ -15,5 +26,3 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: publicdesign/nosysblog-action@v1
-        with:
-          labels: column,notice

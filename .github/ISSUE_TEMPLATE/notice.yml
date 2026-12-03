@@ -1,23 +1,63 @@
-name: お知らせ
+name: お知らせを掲載する
 description: サイトの「お知らせ」に1件追加します
-title: "[お知らせ] "
 labels: ["notice"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        - 文章はそのまま書けます。改行もそのまま反映されます。
+        - 見出しを付けたいときは、行の先頭に「## 」（半角シャープ2つ＋半角スペース）を入れてください（「### 」は使わないでください）。
+        - 写真を入れたいときは、先に `images` フォルダに写真を追加してから、そこに表示される「コピー用の文」を本文に貼り付けてください。
+        - 「Preview」タブでは写真や特別なレイアウトは表示されません。正常です。実際の見た目は、送信後にお知らせする確認用URLでご覧ください。
+        - 送信すると数分でサイトに反映されます。
+  - type: input
+    id: publishDate
+    attributes:
+      label: 掲載日（任意）
+      description: 空欄の場合は投稿日になります。
+      placeholder: "2026-12-25"
+  - type: input
+    id: expiresAt
+    attributes:
+      label: 掲載終了日（任意）
+      description: この日を過ぎると自動的に非表示になります。空欄なら、ご自身でこのIssueを閉じるまで掲載され続けます。
+      placeholder: "2026-12-31"
+  - type: input
+    id: summary
+    attributes:
+      label: 一覧に表示する短い説明（任意）
+      description: 空欄の場合は本文の先頭から自動で作られます。
+  - type: input
+    id: eyecatch
+    attributes:
+      label: アイキャッチ画像のファイル名（任意）
+      description: "images フォルダ内のファイル名（例: 20261203-tenpo.jpg）。空欄の場合は本文中の最初の画像が使われます。"
+  - type: input
+    id: linkUrl
+    attributes:
+      label: 関連ページのURL（任意）
+      description: 「詳しくはこちら」のようなリンクを付けたい場合のみ入力してください。
+      placeholder: "https://example.com/..."
+  - type: dropdown
+    id: tags
+    attributes:
+      label: 分類（任意）
+      multiple: true
+      options:
+        - 重要
+        - イベント
+        - 採用
+    validations:
+      required: false
+  - type: input
+    id: redirectFrom
+    attributes:
+      label: 旧URL（移行用・任意）
+      description: 以前のサイトでのURLがあれば入力してください（複数ある場合はカンマ区切り）。
   - type: textarea
     id: body
     attributes:
       label: 本文
-      description: >
-        通常の文章はそのまま書けます。画像を入れたい場合やYouTube動画を埋め込みたい場合は、
-        ローカルのWYSIWYGツールで下書きして出力されたテキストをそのまま貼り付けてください。
       placeholder: ここに本文を書いてください
     validations:
       required: true
-  - type: input
-    id: link
-    attributes:
-      label: リンク先URL（任意）
-      description: 「詳しくはこちら」のようなリンクを付けたい場合のみ入力してください
-      placeholder: "https://example.com/..."
-    validations:
-      required: false

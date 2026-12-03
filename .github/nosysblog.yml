@@ -1,0 +1,13 @@
+# NoSysBlog field-rename aliases.
+#
+# When you rename a field's `label:` in an Issue Form yml, add the old label
+# text here under the field's `id` (the id itself must stay stable forever).
+# This keeps old Issues — and the editor's muscle memory — working after a
+# wording change. The same label text must never appear under two different
+# ids; the action refuses to run if it does.
+schemaVersion: 1
+fieldAliases:
+  body: ["本文", "案内文", "記事本文"]
+  linkUrl: ["リンク先URL（任意）", "リンク先URL", "リンク先"]
+  publishDate: ["公開日", "掲載日（任意）"]
+  expiresAt: ["掲載終了日（任意）", "掲載終了日"]
