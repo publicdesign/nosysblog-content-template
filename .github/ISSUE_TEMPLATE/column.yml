@@ -1,0 +1,22 @@
+name: コラム記事
+description: サイトの「コラム」に1本追加します
+title: "[コラム] "
+labels: ["column"]
+body:
+  - type: textarea
+    id: body
+    attributes:
+      label: 本文
+      description: >
+        通常の文章はそのまま書けます。画像を入れたい場合やYouTube動画を埋め込みたい場合は、
+        ローカルのWYSIWYGツールで下書きして出力されたテキストをそのまま貼り付けてください。
+      placeholder: ここに本文を書いてください
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: リンク先URL（任意）
+      placeholder: "https://example.com/..."
+    validations:
+      required: false

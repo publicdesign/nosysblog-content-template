@@ -1,0 +1,19 @@
+name: Snapshot entries
+
+on:
+  issues:
+    types: [opened, edited, labeled, unlabeled, closed, reopened, deleted]
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: publicdesign/nosysblog-action@v1
+        with:
+          labels: column,notice
