@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "generator": "publicdesign/nosysblog-action@1.0.0",
+  "source": {
+    "repo": "publicdesign/nosysblog-content-template",
+    "ref": "main",
+    "labels": [
+      "column",
+      "notice"
+    ]
+  },
+  "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "imagesHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "counts": {
+    "total": 0,
+    "published": 0,
+    "scheduled": 0,
+    "draft": 0,
+    "expired": 0,
+    "invalid": 0
+  },
+  "warnings": [],
+  "images": [],
+  "entries": []
+}
